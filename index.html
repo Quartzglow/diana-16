@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070812">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Для Дианы ♥</title>
+  <meta name="description" content="У меня для тебя кое-что есть…">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Для Дианы ♥">
+  <meta property="og:description" content="У меня для тебя кое-что есть…">
+  <meta property="og:url" content="https://quartzglow.github.io/diana-16/">
+  <meta property="og:image" content="https://quartzglow.github.io/diana-16/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-locked">
+
+  <!-- SVG-спрайт -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.7l2.75 5.57 6.15.9-4.45 4.34 1.05 6.13L12 16.75l-5.5 2.89 1.05-6.13L3.1 9.17l6.15-.9L12 2.7z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2c.68 5.32 4.68 9.32 10 10-5.32.68-9.32 4.68-10 10-.68-5.32-4.68-9.32-10-10 5.32-.68 9.32-4.68 10-10z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8a.8.8 0 0 0-1-.9A9.8 9.8 0 1 0 21.1 16a.8.8 0 0 0-.9-1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-envelope" viewBox="0 0 24 24">
+      <path d="M3.5 6.5h17v11h-17v-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M4 7.2l8 5.7 8-5.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Небо на заднем плане -->
+  <div class="sky" aria-hidden="true">
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+    <div class="aurora aurora--three"></div>
+    <canvas id="stars"></canvas>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Экран-замок -->
+  <div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock__sparkles" aria-hidden="true">
+      <span class="twinkle twinkle--1">✦</span>
+      <span class="twinkle twinkle--2">✧</span>
+      <span class="twinkle twinkle--3">✦</span>
+      <span class="twinkle twinkle--4">·</span>
+      <span class="twinkle twinkle--5">✧</span>
+    </div>
+
+    <div class="lock__inner">
+      <div class="lock__moon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" role="presentation">
+          <defs>
+            <radialGradient id="lockMoonFill" cx="32%" cy="28%" r="80%">
+              <stop offset="0" stop-color="#fff8e8"/>
+              <stop offset=".52" stop-color="#f6d69e"/>
+              <stop offset="1" stop-color="#d99d63"/>
+            </radialGradient>
+            <mask id="lockMoonMask">
+              <rect width="120" height="120" fill="#fff"/>
+              <circle cx="84" cy="40" r="47" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="56" cy="66" r="46" fill="url(#lockMoonFill)" mask="url(#lockMoonMask)"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">18 · 12 · 16</p>
+      <h1 class="lock__title" id="lock-title">Для <span>Дианы</span></h1>
+      <p class="lock__lead">Здесь спрятано кое-что очень важное.<br>Но сначала — маленькая проверка.</p>
+
+      <form class="lock__form" id="lock-form" novalidate>
+        <p class="lock__label">Введи пароль</p>
+        <div class="digits" id="digits">
+          <input class="digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Первая цифра пароля" data-digit="0">
+          <input class="digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Вторая цифра пароля" data-digit="1">
+          <input class="digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Третья цифра пароля" data-digit="2">
+          <input class="digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Четвёртая цифра пароля" data-digit="3">
+        </div>
+
+        <p class="lock__hint">Подсказка: день и месяц твоего рождения <span>ДДММ</span></p>
+        <p class="lock__error" id="lock-error" role="alert" aria-live="polite"></p>
+
+        <button class="btn btn--primary lock__submit" type="submit">
+          Открыть
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+        </button>
+      </form>
+
+      <p class="lock__note">Только для Дианы <span aria-hidden="true">♥</span></p>
+    </div>
+  </div>
+
+  <!-- Основная страница -->
+  <main class="page" id="main" tabindex="-1" aria-hidden="true">
+
+    <header class="hero" id="top">
+      <div class="topbar">
+        <span class="monogram" aria-label="Андрей и Диана">A <i aria-hidden="true">♥</i> D</span>
+        <span class="topbar__date">18 · 12</span>
+      </div>
+
+      <div class="hero__halo" aria-hidden="true">
+        <span class="hero__num">16</span>
+        <span class="hero__ring"></span>
+      </div>
+
+      <div class="hero__moon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" role="presentation">
+          <defs>
+            <radialGradient id="heroMoonFill" cx="32%" cy="28%" r="80%">
+              <stop offset="0" stop-color="#fff8e8"/>
+              <stop offset=".52" stop-color="#f6d69e"/>
+              <stop offset="1" stop-color="#d99d63"/>
+            </radialGradient>
+            <mask id="heroMoonMask">
+              <rect width="120" height="120" fill="#fff"/>
+              <circle cx="84" cy="40" r="47" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="56" cy="66" r="46" fill="url(#heroMoonFill)" mask="url(#heroMoonMask)"/>
+        </svg>
+      </div>
+
+      <span class="twinkle hero__twinkle hero__twinkle--1" aria-hidden="true">✦</span>
+      <span class="twinkle hero__twinkle hero__twinkle--2" aria-hidden="true">✧</span>
+      <span class="twinkle hero__twinkle hero__twinkle--3" aria-hidden="true">✦</span>
+      <span class="twinkle hero__twinkle hero__twinkle--4" aria-hidden="true">·</span>
+
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--light reveal">18 декабря · 16 лет</p>
+        <h1 class="hero__title reveal">
+          <span class="hero__title-small">С днём рождения,</span>
+          <span class="hero__name">Диана</span>
+        </h1>
+        <p class="hero__love reveal">люблю тебя</p>
+        <p class="hero__text reveal">Ты — моё самое любимое чудо. Сегодня весь этот маленький мир только для тебя.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#letter">
+            <svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg>
+            Открыть письмо
+          </a>
+          <a class="btn btn--ghost" href="#reasons">16 причин <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#reasons" aria-label="Листать вниз">
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+        листай
+      </a>
+    </header>
+
+    <section class="section reasons" id="reasons" aria-labelledby="reasons-title">
+      <div class="section__head">
+        <p class="eyebrow reveal">16 — красивое число</p>
+        <h2 id="reasons-title" class="reveal">16 причин,<br><em>почему я тебя люблю</em></h2>
+        <p class="section__lead reveal">Можно было бы написать больше. Но сегодня — ровно шестнадцать.</p>
+      </div>
+
+      <div class="reasons__grid">
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">01</span><svg class="reason__icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+          <p>За твою улыбку. С ней даже самый обычный день становится светлее.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">02</span><svg class="reason__icon" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+          <p>За то, что рядом с тобой я могу быть настоящим.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">03</span><svg class="reason__icon" aria-hidden="true"><use href="#i-star"></use></svg></div>
+          <p>За твой смех — мой любимый звук на свете.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">04</span><svg class="reason__icon" aria-hidden="true"><use href="#i-moon"></use></svg></div>
+          <p>За твои глаза, в которых хочется остаться.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">05</span><svg class="reason__icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+          <p>За твою заботу. Ты замечаешь мелочи, которые для других проходят мимо.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">06</span><svg class="reason__icon" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+          <p>За то, что ты превращаешь обычные моменты в тёплые воспоминания.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">07</span><svg class="reason__icon" aria-hidden="true"><use href="#i-star"></use></svg></div>
+          <p>За твою искренность. С тобой мир становится честнее и добрее.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">08</span><svg class="reason__icon" aria-hidden="true"><use href="#i-moon"></use></svg></div>
+          <p>За твоё тепло, которое чувствуется даже на расстоянии.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">09</span><svg class="reason__icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+          <p>За твои мечты. Они такие же красивые, как и ты.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">10</span><svg class="reason__icon" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+          <p>За то, что ты вдохновляешь меня становиться лучше.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">11</span><svg class="reason__icon" aria-hidden="true"><use href="#i-star"></use></svg></div>
+          <p>За наше молчание. В нём нам хорошо вдвоём.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">12</span><svg class="reason__icon" aria-hidden="true"><use href="#i-moon"></use></svg></div>
+          <p>За твою силу. Ты умеешь быть нежной и сильной одновременно.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">13</span><svg class="reason__icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+          <p>За то, как ты умеешь удивлять и радовать.</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">14</span><svg class="reason__icon" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+          <p>За каждый момент, который становится «нашим».</p>
+        </article>
+        <article class="reason reveal">
+          <div class="reason__top"><span class="reason__num">15</span><svg class="reason__icon" aria-hidden="true"><use href="#i-star"></use></svg></div>
+          <p>За твои «доброе утро» и «спокойной ночи».</p>
+        </article>
+        <article class="reason reason--accent reveal">
+          <div class="reason__top"><span class="reason__num">16</span><svg class="reason__icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+          <p>За то, что ты — Диана. И этого уже достаточно.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section letter" id="letter" aria-labelledby="letter-title">
+      <div class="section__head">
+        <p class="eyebrow reveal">самое главное</p>
+        <h2 id="letter-title" class="reveal">Письмо <em>для тебя</em></h2>
+      </div>
+
+      <div class="letter__stage">
+        <div class="letter__glow" aria-hidden="true"></div>
+        <article class="paper reveal">
+          <div class="paper__top">
+            <span class="paper__date">18 декабря</span>
+            <svg class="paper__flower" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 10.2c-1.5-4.6 3.2-6.8 4.2-3.1.6 2.1-1.5 3.5-4.2 3.1Zm0 0c4.6-1.5 6.8 3.2 3.1 4.2-2.1.6-3.5-1.5-3.1-4.2Zm0 0c1.5 4.6-3.2 6.8-4.2 3.1-.6-2.1 1.5-3.5 4.2-3.1Zm0 0c-4.6 1.5-6.8-3.2-3.1-4.2 2.1-.6 3.5 1.5 3.1 4.2Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+              <circle cx="12" cy="10.2" r="1.2" fill="currentColor"/>
+              <path d="M12 11.6v8.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h3>Диана, родная…</h3>
+          <p>С днём рождения! Сегодня тебе шестнадцать — и мне хочется, чтобы этот день был таким же светлым и красивым, как ты сама.</p>
+          <p>Спасибо, что ты есть. За твою улыбку, за твой смех, за то, что рядом с тобой мир кажется добрее. Я люблю тебя не за что-то, а просто за то, что ты — ты. За то, что с тобой хочется делиться всем: музыкой, планами, тишиной и самыми обычными днями.</p>
+          <p>Пусть этот год принесёт тебе всё, о чём ты мечтаешь. Пусть желания сбываются, люди вокруг будут искренними, а поводов для счастья станет ещё больше. А я хочу быть рядом, чтобы разделить с тобой каждый такой момент.</p>
+
+          <p class="paper__sign">Люблю тебя. Очень.</p>
+          <p class="paper__signature">Твой Андрей</p>
+
+          <div class="seal" aria-hidden="true">A<span>♥</span>D</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wish" id="wish" aria-labelledby="wish-title">
+      <div class="wish__card reveal">
+        <div class="wish__stars" aria-hidden="true">
+          <span>✦</span><span>·</span><span>✧</span><span>·</span><span>✦</span><span>·</span><span>✧</span><span>·</span>
+        </div>
+        <p class="eyebrow">и ещё одно</p>
+        <h2 id="wish-title">Загадай <em>желание</em></h2>
+        <p>Сегодня звёзды особенно внимательны. Нажми на звезду и загадай желание — пусть всё задуманное обязательно сбудется.</p>
+
+        <button class="wish__star" id="wish-btn" type="button" aria-label="Загадать желание">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+        </button>
+        <p class="wish__result" id="wish-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <div class="finale__inner">
+        <p class="eyebrow reveal">18.12</p>
+        <h2 id="finale-title" class="reveal">С днём рождения,<br><em>моя Диана</em></h2>
+        <p class="finale__text reveal">Пусть этот год будет таким же светлым, как твоя улыбка.</p>
+
+        <button class="heart-btn reveal" id="heart-btn" type="button" aria-label="Нажми на сердце">
+          <svg aria-hidden="true"><use href="#i-heart"></use></svg>
+        </button>
+        <p class="finale__caption reveal" id="heart-caption">нажми на сердце</p>
+        <p class="finale__message reveal" id="heart-message" aria-live="polite">Люблю тебя больше, чем можно сказать словами.</p>
+        <p class="finale__sign reveal">твой Андрей</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>A <i aria-hidden="true">♥</i> D</span>
+      <span>сделано с любовью · 2026</span>
+    </footer>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <button class="sound" id="sound-btn" type="button" aria-pressed="false" aria-label="Включить музыку" title="Музыка">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__label">музыка</span>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
