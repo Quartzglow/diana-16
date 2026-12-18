@@ -38,9 +38,9 @@ diana-16/
 
 Печатная карточка с QR-кодом лежит рядом, в папке `diana-16-print/`:
 
-- `diana-qr-card.png` — A6, 300 dpi;
-- `diana-qr-card.pdf` — A6 для печати;
-- `diana-qr-a4-2up.pdf` — два экземпляра на A4;
+- `diana-qr-card.png` — A5, 300 dpi;
+- `diana-qr-card.pdf` — A5 для печати;
+- `diana-qr-a4-2up.pdf` — две A5-карточки на листе A4 (альбомная ориентация);
 - `make_card.py` — пересобрать карточку, если изменится адрес сайта.
 
 QR ведёт на `https://quartzglow.github.io/diana-16/`.
